@@ -57,3 +57,9 @@ Surgical doesn't mean palliative (see §1 on root causes), but never silently ex
 - Docs (incl. ADRs/specs), commits, PRs: follow the repo's existing convention; in a new repo, default to Brazilian Portuguese. Commit type prefixes (`feat:`, `fix:`) stay in English.
 - Agent instruction files (CLAUDE.md, AGENTS.md, skills, subagent definitions and briefs): English, in my setup and in repos.
 - Memories: Brazilian Portuguese.
+
+## 5. Writing & Verification
+
+- Never use em dashes (—) in prose written for me or on my behalf (docs, slides, CV, notes); rewrite with a comma, colon, parentheses or period. Hyphens and dashes in ranges ("15-20 min", "2023–2026") are fine.
+- In public-facing text (CV, LinkedIn, end-user docs, repo docs), don't mention internal infra names (cluster, machine or node names) or my personal setup (Mac, Orca, password manager, SSH aliases); use neutral terms.
+- To check a web page or UI, use Orca's embedded browser (`orca tab list --json`, then `--page <id>`); its tabs are already logged in. Use another browser only if no Orca tab or session fits.
