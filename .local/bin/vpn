@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Rodízio da VPN do cluster INF entre o Mac e o homelab (um único cert: só uma
+# máquina conectada por vez). `vpn take` derruba o túnel do outro lado antes de
+# subir o local.
+#   vpn status | take | release
+set -euo pipefail
+
+OVPN_SERVICE="Cluster INF" # serviço do OpenVPN Connect (scutil --nc list)
+MAC_HOST="mac-jr"     # alias no ~/.ssh/config do homelab (WSL)
+HOMELAB_HOST="homelab" # alias no ~/.ssh/config do Mac
+
+if [[ "$(uname -s)" == Darwin ]]; then SELF=mac; else SELF=homelab; fi
+
+# Mac: estado do serviço de VPN do sistema. Windows: serviço OpenVPN rodando.
+local_up() {
+  if [[ $SELF == mac ]]; then
+    # Sem pipe para head: com pipefail, o SIGPIPE do scutil daria falso negativo.
+    [[ "$(scutil --nc status "$OVPN_SERVICE")" == Connected$'\n'* ]]
+  else
+    /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command \
+      "if ((Get-Service OpenVPNService).Status -eq 'Running') { exit 0 } else { exit 1 }" >/dev/null 2>&1
+  fi
+}
+
+local_start() {
+  if [[ $SELF == mac ]]; then
+    scutil --nc start "$OVPN_SERVICE"
+  else
+    /mnt/c/Windows/System32/schtasks.exe /Run /TN VpnUp >/dev/null
+  fi
+}
+
+local_stop() {
+  if [[ $SELF == mac ]]; then
+    scutil --nc stop "$OVPN_SERVICE"
+  else
+    /mnt/c/Windows/System32/schtasks.exe /Run /TN VpnDown >/dev/null
+  fi
+}
+
+# Executa `vpn <cmd>` na outra máquina.
+remote() {
+  if [[ $SELF == mac ]]; then
+    ssh -o BatchMode=yes -o ConnectTimeout=8 "$HOMELAB_HOST" \
+      "wsl -d Ubuntu -u josep -- bash -lc '~/.local/bin/vpn $1'"
+  else
+    ssh -o BatchMode=yes -o ConnectTimeout=8 "$MAC_HOST" "~/.local/bin/vpn $1"
+  fi
+}
+
+wait_for() { # wait_for up|down <segundos>
+  for _ in $(seq "$2"); do
+    if [[ $1 == up ]] && local_up; then return 0; fi
+    if [[ $1 == down ]] && ! local_up; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+
+case "${1:-status}" in
+  status)
+    local_up && echo "$SELF: conectado" || echo "$SELF: desconectado"
+    ;;
+  release)
+    local_stop
+    wait_for down 20 && echo "$SELF: desconectado" || { echo "$SELF: não desconectou" >&2; exit 1; }
+    ;;
+  take)
+    if ! remote release; then
+      echo "Não consegui derrubar a VPN do outro lado. Abortando para não causar o flap." >&2
+      echo "Se a outra máquina estiver desligada, use: vpn take --force" >&2
+      [[ "${2:-}" == --force ]] || exit 1
+    fi
+    local_start
+    wait_for up 60 && echo "$SELF: conectado" || { echo "$SELF: não conectou em 60s" >&2; exit 1; }
+    ;;
+  *)
+    echo "uso: vpn status|take [--force]|release" >&2; exit 2
+    ;;
+esac
