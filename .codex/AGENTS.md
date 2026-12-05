@@ -68,3 +68,4 @@ Surgical doesn't mean palliative (see §1 on root causes), but never silently ex
 
 - `AGENTS.md` is the canonical instruction file in any repo; `CLAUDE.md` holds only `@AGENTS.md`. When creating or editing one, keep it a router under ~60 lines that names the exact gate command (the one CI runs) and points to docs instead of restating them.
 - If a repo documents no single gate command, say so and propose one before starting work; don't improvise a check silently.
+- Exception: repos owned by colleagues or clients (e.g. `agente-atendimento`) keep their own conventions; don't push these rules or fix their gate unless asked.
