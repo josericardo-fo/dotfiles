@@ -11,7 +11,7 @@ Every brief has three sections:
 
 - **Goal**: what to achieve, in one or two sentences.
 - **Context**: files, code paths, ADRs/specs it needs; nothing it would have to go hunting for.
-- **Verification**: the checks that define done, as runnable commands or observable behaviours — the repo gate (the command CI runs), the new behaviour, existing tests that must keep passing, and relevant edge/failure cases. Include what must *not* happen (no migration, no new dependency, don't touch X) when there is an easy wrong way out.
+- **Verification**: the checks that define done, as runnable commands or observable behaviours — the repo gate (the command CI runs; if the repo has none, flag it to the user instead of inventing one), the new behaviour, existing tests that must keep passing, and relevant edge/failure cases. Include what must *not* happen (no migration, no new dependency, don't touch X) when there is an easy wrong way out.
 
 Add to the brief when applicable:
 
