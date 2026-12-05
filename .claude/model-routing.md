@@ -32,6 +32,6 @@ When the user corrects how the work was done, or a review finding names a class 
 
 - convention of this repo → the repo's `CLAUDE.md` / `AGENTS.md` or its coding-standards doc;
 - personal preference across all projects → the global `~/.claude/CLAUDE.md`;
-- a fact or context rather than a rule → memory.
+- a fact or context rather than a rule → the repo's docs, or a Vault note (`~/Vault`) when it isn't about one repo. Not auto-memory: other agents (Codex, Hermes) and other machines don't read it.
 
 The Lead applies a rule only after the user approves it. Rules that every agent must follow belong in instruction files, because subagents do not read memory.
