@@ -2,8 +2,8 @@
 
 The main thread (Lead) plans, delegates, and reviews what subagents return. It writes small changes directly: a localized edit in one or two files whose diff it can describe in a sentence (typos, config, a contained fix or tweak).
 
-- **Exploration** that would read more than a few files goes to the `Explore` subagent (runs on Haiku), so file contents stay out of the main context.
-- **Medium and large changes** go to the `Implementer` subagent: multiple files or modules, a new feature, a refactor. Explore first when needed; the Implementer receives a ready brief and does not explore. It runs on Sonnet by default; for open-ended or multi-module work that needs judgment (not a closed spec), invoke it with `model: opus`.
+- **Exploration** that would read more than a few files goes to the `Explore` subagent, so file contents stay out of the main context.
+- **Medium and large changes** go to the `Implementer` subagent: multiple files or modules, a new feature, a refactor. Explore first when needed; the Implementer receives a ready brief and does not explore. For open-ended or multi-module work that needs judgment (not a closed spec), invoke it with `model: opus`.
 
 ## Implementer brief
 
