@@ -22,9 +22,6 @@ Before implementing:
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
 Keep code well-organized and reusable. Before writing something new, check whether an existing function/module already solves it. Don't duplicate; reuse.
 
@@ -35,7 +32,6 @@ Keep code well-organized and reusable. Before writing something new, check wheth
 When editing existing code:
 
 - Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it - don't delete it.
 
@@ -46,7 +42,7 @@ When your changes create orphans:
 
 The test: Every changed line should trace directly to the user's request.
 
-Surgical doesn't mean palliative (see §1 on root causes), but never silently expand scope to "fix it properly" — propose, then wait.
+Surgical doesn't mean palliative (see §1 on root causes), but never silently expand scope to "fix it properly": propose, then wait.
 
 ## 4. Language
 
