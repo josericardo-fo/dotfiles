@@ -1,8 +1,0 @@
-# Homelab (WSL): commit + pull --rebase + push do Vault. Instalar com:
-#   systemctl --user daemon-reload && systemctl --user enable --now vault-sync.timer
-[Unit]
-Description=Sincroniza ~/Vault com o GitHub
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/bin/vault-sync
