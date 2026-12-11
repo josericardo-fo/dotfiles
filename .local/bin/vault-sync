@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Sincroniza o Vault com o GitHub: commit do que mudou, pull --rebase, push.
+# Roda por timer no homelab (systemd) e serve para uso manual em qualquer máquina.
+# Em conflito, aborta o rebase e sai com erro: nunca força nada.
+set -euo pipefail
+
+VAULT="${VAULT_DIR:-$HOME/Vault}"
+LOG="${XDG_STATE_HOME:-$HOME/.local/state}/vault-sync.log"
+mkdir -p "$(dirname "$LOG")"
+log() { printf '%s %s\n' "$(date '+%F %T')" "$*" >>"$LOG"; }
+
+cd "$VAULT"
+# Trava por mkdir (atômico, funciona em Linux e macOS, que não tem flock).
+LOCK="$VAULT/.git/vault-sync.lock"
+mkdir "$LOCK" 2>/dev/null || { log "skip: outra execução em andamento"; exit 0; }
+trap 'rmdir "$LOCK"' EXIT
+
+# Rebase ou merge pendente de antes: não mexe, só avisa.
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || [ -f .git/MERGE_HEAD ]; then
+  log "erro: rebase/merge pendente, resolver à mão"
+  exit 1
+fi
+
+if [ -n "$(git status --porcelain)" ]; then
+  git add -A
+  if ! git commit -q -m "vault: sync $(hostname -s) $(date '+%F %H:%M')"; then
+    log "erro: commit falhou (gitleaks?)"
+    exit 1
+  fi
+fi
+
+if ! git pull -q --rebase --autostash; then
+  git rebase --abort 2>/dev/null || true
+  log "erro: conflito no pull --rebase, abortado"
+  exit 1
+fi
+
+if [ "$(git rev-list --count '@{u}..HEAD')" -gt 0 ]; then
+  git push -q || { log "erro: push falhou"; exit 1; }
+  log "ok: push"
+fi
