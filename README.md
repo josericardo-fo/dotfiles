@@ -45,7 +45,7 @@ Secrets and work-specific config live outside the repo and are sourced if presen
 
 Global coding rules shared by every agent live in `.codex/AGENTS.md` (Codex reads it as `~/.codex/AGENTS.md`; `.claude/CLAUDE.md` imports it). Claude-only routing stays in `.claude/`.
 
-Versioned: `CLAUDE.md`, `model-routing.md`, `agents/`, `settings.json`, `keybindings.json` and my own generic skills (`skills/bitwarden`). Stow links them file by file into `~/.claude`, so runtime state (`projects/`, memory, history, credentials, plugin cache) stays out of the repo.
+Versioned: `CLAUDE.md`, `model-routing.md`, `agents/`, `settings.json`, `keybindings.json` and my own generic skills (`skills/`). Stow links them file by file into `~/.claude`, so runtime state (`projects/`, memory, history, credentials, plugin cache) stays out of the repo.
 
 Orca writes its hooks and status line into `settings.json`. A git clean filter (`.gitattributes` + `[filter "strip-orca"]` in `.gitconfig`, script in `.config/git/filters/strip-orca.jq`) strips them, so only my own settings are versioned; Orca re-adds them on startup. Two consequences:
 
@@ -56,7 +56,7 @@ Third-party skills are not copied; reinstall them with the [`skills`](https://gi
 
 ```sh
 npx skills add mattpocock/skills -g -a claude-code -y \
-  -s code-review codebase-design improve-codebase-architecture grilling tdd writing-for-agents handoff
+  -s codebase-design improve-codebase-architecture grilling handoff
 npx skills add vercel-labs/agent-browser -g -a claude-code -y -s agent-browser
 npx skills add microsoft/playwright-cli -g -a claude-code -y -s playwright-cli
 npx skills add stablyai/orca -g -a claude-code -y -s computer-use orca-cli orchestration
