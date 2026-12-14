@@ -1,15 +1,21 @@
 tap "chattymin/tap"
 tap "floci-io/floci"
 tap "hudochenkov/sshpass"
+tap "mobile-dev-inc/tap"
 tap "stablyai/orca"
+tap "supabase/tap"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.15"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Secure and free password manager for all of your devices
 brew "bitwarden-cli"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
 # Modern, maintained replacement for ls
 brew "eza"
 # Like neofetch, but much faster because written mostly in C
@@ -29,6 +35,12 @@ brew "git-delta"
 brew "git-filter-repo"
 # Audit git repos for secrets
 brew "gitleaks"
+# Open-source GitLab command-line tool
+brew "glab"
+# Fast linters runner for Go
+brew "golangci-lint"
+# Language server for the Go language
+brew "gopls"
 # Client library for huggingface.co hub
 brew "hf"
 # Handy way to save and run project-specific commands
@@ -39,11 +51,15 @@ brew "libpq"
 brew "mise"
 # Deep clean and optimize your Mac
 brew "mole"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
 # AI agent toolkit
 # Theme for zsh
 brew "powerlevel10k"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Display and control your Android device
+brew "scrcpy"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -53,14 +69,16 @@ brew "zoxide"
 # Official CLI for the Floci local AWS emulator
 brew "floci-io/floci/floci", trusted: true
 brew "hudochenkov/sshpass/sshpass", trusted: true
+# The easiest way to automate UI testing for your mobile app
+brew "mobile-dev-inc/tap/maestro", trusted: true
+# Supabase CLI
+brew "supabase/tap/supabase", trusted: true
 # Transfer files from and to an Android smartphone
 cask "android-file-transfer"
 # Android SDK component
 cask "android-platform-tools"
 # Desktop password and login vault
 cask "bitwarden"
-# Send any size file between devices
-cask "blip"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # OpenAI's coding agent that runs in your terminal
@@ -119,6 +137,8 @@ cask "the-unarchiver"
 cask "visual-studio-code"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
+# Connect to Windows
+cask "windows-app"
 # Collect, organise, cite, and share research sources
 cask "zotero"
 vscode "alefragnani.project-manager"
@@ -148,4 +168,8 @@ vscode "tamasfe.even-better-toml"
 vscode "tomoki1207.pdf"
 vscode "yzhang.markdown-all-in-one"
 cargo "pokeget"
+npm "@playwright/cli"
+npm "agent-browser"
 npm "corepack"
+npm "firebase-tools"
+npm "vercel"
