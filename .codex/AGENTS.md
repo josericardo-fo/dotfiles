@@ -46,7 +46,7 @@ Surgical doesn't mean palliative (see §1 on root causes), but never silently ex
 
 ## 4. Done Means Verified
 
-- Before reporting done, run the repo gate and exercise the new behaviour (test, command, screenshot); report each check with its result.
+- Before reporting done, run the checks your role owns and exercise the new behaviour (test, command, screenshot); report each check with its result. A single agent owns them all, the repo gate included; under Claude's orchestration, `model-routing.md` says who runs the gate (the Lead, once, before the commit).
 - A check that fails is reported as failing, with its output. Fix the code and keep tests and checks at full strength; when changing a check is genuinely right, say so and why.
 
 ## 5. Language
