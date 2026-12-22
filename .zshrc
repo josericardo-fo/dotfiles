@@ -26,6 +26,8 @@ path=(
   /opt/homebrew/share/google-cloud-sdk/bin
   "$HOME/.bun/bin"
   "$HOME/.local/bin"
+  "$HOME/Library/Android/sdk/emulator"
+  "$HOME/Library/Android/sdk/platform-tools"
   $path
 )
 
@@ -35,6 +37,9 @@ fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 export PATH
 export BUN_INSTALL="$HOME/.bun"
 export EDITOR="vim"
+# Android (Expo): JDK 17 do Homebrew e SDK instalado pelo sdkmanager
+export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
 # Segredos (tokens) carregados de arquivo separado com permissao 600
 [ -f "$HOME/.config/secrets/tokens.env" ] && source "$HOME/.config/secrets/tokens.env"
 
