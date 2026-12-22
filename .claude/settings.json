@@ -45,8 +45,7 @@
   "enableArtifact": false,
   "workflowKeywordTriggerEnabled": false,
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true,
-    "expo@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {},
   "modelSettings": {
@@ -57,8 +56,8 @@
       "autoCompactWindow": "auto"
     },
     "claude-opus-5-6": {
-      "autoCompactWindow": "auto",
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
     },
     "claude-fable-5-2": {
       "autoCompactWindow": "auto"
@@ -90,6 +89,7 @@
   },
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
@@ -98,6 +98,5 @@
   "autoCompactEnabled": true,
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": false,
-  "useAutoModeDuringPlan": false,
-  "autoMemoryEnabled": false
+  "useAutoModeDuringPlan": false
 }

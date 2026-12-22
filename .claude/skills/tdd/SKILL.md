@@ -19,9 +19,9 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user; seams named in a brief you received are already confirmed. Every test lands on a confirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Name the seam before the test.** Say in one line which seam each test uses and what it catches, then go. Prefer a seam the suite already uses. Ask the user only when the choice is costly to undo: a new public interface, or a seam that needs new infrastructure. Seams named in a brief are settled.
 
-Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
+Test-first pays where a fast local test can reach the behaviour: bug fixes, business rules, parsing, data access. For layout and copy, the proof is a screenshot of the running app, not a test.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
@@ -33,6 +33,7 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Rules of the loop
 
+- **Know the tests at risk.** Before editing, find the existing tests that cover the code you will change (search for its importers) and run them with each cycle.
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `diff-review` skill), not the red → green implementation cycle.

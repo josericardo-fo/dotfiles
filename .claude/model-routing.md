@@ -34,7 +34,7 @@ Add when applicable:
 For multi-file, architectural or ambiguous-scope changes:
 
 - **Before implementing**: native plan mode (session model, not a subagent). An approved spec that already names the files, interfaces and Verification is the plan: skip plan mode and the exploration, and go straight to the first brief.
-- **After implementing** (the Lead's own changes included): when the change alters behaviour, a contract, or something costly to get wrong, the Lead invokes `diff-review` (it spawns its own Standards and Spec sub-agents); when correctness risk is high (concurrency, data, money, auth), also the built-in `/code-review`. A screen tweak or a refactor that keeps behaviour skips both.
+- **After implementing** (the Lead's own changes included): review by risk, meaning how hard it is to undo and how much breaks. Auth, data, money, migrations, concurrency or a public contract: the Lead invokes `diff-review` (it spawns its own Standards and Spec sub-agents), plus the built-in `/code-review` when correctness is the main risk. Everything else rests on the gate and the evidence below.
 
 ## Verification flow
 
@@ -43,6 +43,7 @@ Generator and verifier are separate: the Implementer proves its slice with focus
 1. **Implementer**: runs only the brief's Verification while it iterates.
 2. **Lead, after each Implementer run**: checks each Verification item passed and that any changed or weakened check is justified.
 3. **Lead, once, after the last Implementer run and before the commit**: runs the repo gate (the command the repo's instruction file names; if it names none, flag it to the user instead of inventing one). A gate failure counts as a failing Verification item.
+4. **Lead, when the change is visible in a running app**: exercises it with the repo's verify skill (or `/verify`) and reports the evidence. Tests passing does not replace seeing it work.
 
 A failing Verification item or a review **defect** starts a correction round: a correction brief (same three sections, scoped to those items) to the Implementer, or a direct fix by the Lead when it holds the needed context. Review **judgements**, restructurings beyond the diff and pre-existing issues go to the final report.
 
@@ -50,10 +51,13 @@ Cap: 2 correction rounds. Still red after the second: stop and report what fails
 
 ## Lessons
 
-When the user corrects how the work was done, or a review finding names a class of mistake (not a one-off slip), end the task by proposing a one-line rule and where it goes:
+When the user corrects how the work was done, or a review finding names a class of mistake (not a one-off slip), end the task by proposing one prevention, at the highest rung that works:
 
-- convention of this repo → the repo's `AGENTS.md` or its coding-standards doc;
-- personal preference across all projects → `~/.codex/AGENTS.md` (shared by every agent) or this file (Claude orchestration only);
-- a fact or context rather than a rule → the repo's docs, or a Vault note (`~/Vault`) when it isn't about one repo. Not auto-memory: other agents and machines don't read it.
+1. **Design**: the mistake becomes impossible.
+2. **Type or lint**, with an error message that names what to use instead.
+3. **Test or script** in the repo gate.
+4. **Text**, only for judgement no tool can make: one line in the repo's `AGENTS.md`; `~/.codex/AGENTS.md` for a preference across all projects; this file for Claude orchestration.
+
+A fact or context rather than a rule goes to the repo's docs, or a Vault note (`~/Vault`) when it isn't about one repo. Not auto-memory: other agents and machines don't read it.
 
 Apply a rule only after the user approves it.
