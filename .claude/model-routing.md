@@ -16,7 +16,7 @@ Parallel Implementers that touch the same repo run with `isolation: worktree`.
 
 ## Implementer brief
 
-Size: one brief delivers one commit, or two when one is structural and the other behavioural. A spec with more commits becomes a sequence of briefs, and the Lead reviews each result before sending the next. A brief expected to run past ~15 minutes is split before it is sent: a long brief hides progress from the user and turns a Lead mistake into lost work.
+Size: one brief delivers one commit, or two when one is structural and the other behavioural. A spec with more commits becomes a sequence of briefs, and the Lead reviews each result before sending the next. A brief holding two results that can be tested separately is split before it is sent: a long brief hides progress from the user and turns a Lead mistake into lost work.
 
 Every brief has three sections:
 

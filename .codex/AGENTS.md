@@ -10,9 +10,8 @@ Before implementing:
 
 - State your assumptions explicitly.
 - Diagnose the root cause before fixing. If the requested fix only treats a symptom, say so and present the root-cause fix alongside, with its extra cost.
-- If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- Ask only when the ambiguity changes the result and the code can't settle it. Otherwise pick the sensible reading, say so and continue.
 
 ## 2. Simplicity First
 

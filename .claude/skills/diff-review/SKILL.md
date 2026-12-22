@@ -1,6 +1,6 @@
 ---
 name: diff-review
-description: Review a change on two axes in parallel fresh-context subagents, Standards (repo conventions plus a smell baseline) and Spec (does it do what was asked). Use after implementing a multi-file, architectural or ambiguous-scope change, or when the user asks to review a branch, PR, or work in progress.
+description: Review a change on two axes in parallel fresh-context subagents, Standards (repo conventions plus a smell baseline) and Spec (does it do what was asked). Use after implementing a change that alters behaviour, a contract, or something costly to get wrong, or when the user asks to review a branch, PR, or work in progress.
 ---
 
 # Diff review
@@ -18,7 +18,7 @@ The base is what the user named (commit, branch, tag); otherwise the merge-base 
 
 ## 3. Dispatch both reviewers in one message
 
-Each prompt carries the diff command, the commit list, and its sources pasted or linked. Each report stays under 400 words and quotes the hunk for every finding.
+Each prompt carries the diff command, the commit list, and its sources pasted or linked. Each report covers every finding, one short paragraph each, quoting its hunk.
 
 - **Standards**: report (a) each breach of a documented standard, citing file and rule, and (b) each baseline smell found, by name. Skip whatever tooling already enforces.
 - **Spec**: report (a) requirements missing or partial, (b) behaviour nobody asked for (scope creep), (c) requirements implemented wrongly. Quote the spec line for each.
