@@ -39,6 +39,7 @@
 	line-numbers = true
 [filter "strip-orca"]
 	clean = jq -f ~/.config/git/filters/strip-orca.jq
+	smudge = cat
 	required = true
 [include]
 	path = ~/.config/git/private.gitconfig
